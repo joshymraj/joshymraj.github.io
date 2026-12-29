@@ -16,5 +16,6 @@ for (const thumb of document.querySelectorAll<HTMLElement>(".thumb")) {
 
 const year = document.getElementById("year");
 if (year) {
-  year.textContent = String(new Date().getFullYear());
+  // Never go below the year written in the HTML.
+  year.textContent = String(Math.max(Number(year.textContent), new Date().getFullYear()));
 }
